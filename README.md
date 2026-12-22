@@ -24,9 +24,9 @@ The pipeline has four steps:
 2. Select candidate pairs with MinHash and LSH.
 3. Drop candidates from the same shop or with different detected brands.
 4. Classify the remaining candidates with gradient-boosted trees, and keep a pair only if the two
-   offers are each other's best match in their shops (one-to-one decoding).
+   offers are each other's best match in their shops.
 
-The modelID is used only as the gold standard: to train the classifier on the training part of
+The modelID is used only to train the classifier on the training part of
 each bootstrap and to evaluate on the test part. No representation, rule or feature reads it.
 
 ## Results
@@ -36,8 +36,6 @@ Means over 10 bootstraps:
 | | Fraction of comparisons for PC ≥ 0.95 | F1 at that point |
 |---|---|---|
 | Hybrid (map A + map B as fallback) | 0.16% | 0.801 |
-| MSMP+ representation, with the two rules | 5.72% | 0.799 |
-| MSMP+ representation, without the rules | 68.8% | 0.799 |
 | No LSH: the same classifier on all pairs that pass the two rules | 8.78% | 0.799 |
 
 ![PC, PQ, F1* and F1 against the fraction of comparisons](figures/main_comparison.png)
